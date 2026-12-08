@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Options;
 using CommBank.Models;
 using CommBank.Services;
 
@@ -18,8 +18,13 @@ public class FakeGoalsService : IGoalsService
     public async Task<List<Goal>> GetAsync() =>
         await Task.FromResult(_goals);
 
-    public async Task<List<Goal>?> GetForUserAsync(string id) =>
-        await Task.FromResult(_goals);
+     public string? RequestedUserId { get; private set; }
+
+    public Task<List<Goal>?> GetForUserAsync(string id)
+    {
+        RequestedUserId = id;
+        return Task.FromResult<List<Goal>?>(_goals);
+    }
 
     public async Task<Goal?> GetAsync(string id) =>
         await Task.FromResult(_goal);

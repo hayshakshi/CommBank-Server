@@ -1,4 +1,4 @@
-﻿using CommBank.Controllers;
+using CommBank.Controllers;
 using CommBank.Services;
 using CommBank.Models;
 using CommBank.Tests.Fake;
@@ -62,13 +62,19 @@ public class GoalControllerTests
         Assert.NotEqual(goals[1], result.Value);
     }
 
-    [Fact]
-    public async void GetForUser()
+     [Fact]
+    public async Task GetForUser()
     {
-        // Arrange
-        
-        // Act
-        
-        // Assert
+        var goals = collections.GetGoals();
+        var users = collections.GetUsers();
+        var userId = users[0].Id!;
+        var goalsService = new FakeGoalsService(goals, goals[0]);
+        var usersService = new FakeUsersService(users, users[0]);
+        var controller = new GoalController(goalsService, usersService);
+
+        var result = await controller.GetForUser(userId);
+        Assert.Equal(userId, goalsService.RequestedUserId);
+        Assert.NotNull(result);
+        Assert.Equal(goals.Select(goal => goal.Id), result!.Select(goal => goal.Id));
     }
 }
